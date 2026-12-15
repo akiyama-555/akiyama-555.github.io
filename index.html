@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>実績｜バックエンド・インフラ・SRE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+<h1>バックエンド・インフラ・SRE（フリーランス）</h1>
+<p class="role">実績のまとめ</p>
+<p>PHP・LaravelとMySQLを中心に運用中のサービスのバックエンドとインフラを担当してきました。</p>
+</header>
+
+<section>
+<h2>お手伝いできること</h2>
+<ul>
+<li>PHP・Laravelでの機能追加や不具合修正、外部サービスとの連携</li>
+<li>AWSやオンプレミスのサーバー構築・引越し・運用</li>
+<li>MySQLの運用・チューニング・バージョンアップ</li>
+<li>監視の整備や障害対応、性能改善、SLO設計などのSRE業務</li>
+<li>認証情報の管理の見直しなど運用面のセキュリティ対策</li>
+<li>WordPress・MovableTypeの不具合調査・改修・保守</li>
+</ul>
+</section>
+
+<section>
+<h2>主な実績</h2>
+
+<article>
+<h3>MySQL 5系から8系への移行</h3>
+<p class="meta">業務委託・1日1,000万PV超のECサイト</p>
+<dl>
+<dt>課題</dt><dd>サポートが終了したMySQL 5系を使い続けていました。</dd>
+<dt>やったこと</dt><dd>チームで分担して調査・設計から負荷テスト・リリース計画・移行作業まで関わりました。負荷テストでは実際のクエリログから参照クエリを抜き出し、書き込みの割合に合わせたダミーデータを入れてDBに直接負荷をかける仕組みを作りました。誰でも実行できるようJenkinsのジョブにしています。</dd>
+<dt>結果</dt><dd>旧DBとの性能比較をもとに移行を判断し、大きなトラブルなく移行を終えました。</dd>
+<dt>使った技術</dt><dd>MySQL 8、レプリケーション、qube、Locust、Jenkins</dd>
+</dl>
+</article>
+
+<article>
+<h3>参照用DBのサービス別分離</h3>
+<p class="meta">業務委託・1日1,000万PV超のECサイト</p>
+<dl>
+<dt>課題</dt><dd>複数のサービスが同じ参照用DBを使っていたため、1つのサービスのスロークエリによる接続障害が他のサービスにも広がるおそれがありました。</dd>
+<dt>やったこと</dt><dd>サービスごとの構成とスペックを検討して費用を試算しました。接続先をFQDNに変えてコードを変えずにDNSで切り替えられるようにし、担当サービスの接続先変更・検証・切り替えを行いました。</dd>
+<dt>結果</dt><dd>サービスごとに参照先を分けました。分離後の負荷を測ると接続の詰まりが続いていたため、CPUに余裕はあっても台数は減らさない判断をしました。</dd>
+<dt>使った技術</dt><dd>MySQL、DNS・FQDN、New Relic</dd>
+</dl>
+</article>
+
+<article>
+<h3>億単位のレコードを持つテーブルの運用</h3>
+<p class="meta">業務委託・1日1,000万PV超のECサイト</p>
+<dl>
+<dt>不要データの削除</dt><dd>作成日時にインデックスがないテーブルだったので、インデックスのある連番IDを使って古いデータから削除しました。</dd>
+<dt>スロークエリの見直し</dt><dd>行を1件ずつ読んでいた遅いクエリをCTEで分割し、条件ごとに速度を比べて見直しました。</dd>
+<dt>使った技術</dt><dd>MySQL、CTE、インデックス設計</dd>
+</dl>
+</article>
+
+<article>
+<h3>デプロイとCIの仕組みの整理</h3>
+<p class="meta">業務委託・1日1,000万PV超のECサイト</p>
+<dl>
+<dt>課題</dt><dd>サーバー40台へのデプロイに古いツールを使っていました。Jenkinsも新旧2台が動いていました。</dd>
+<dt>やったこと</dt><dd>デプロイをCircleCIのパイプラインに移し、リポジトリもBitbucketからGitHubへ移しました。古いJenkinsのジョブは新しいJenkinsに移して古い方を廃止しました。</dd>
+<dt>結果</dt><dd>デプロイとCIの仕組みをCircleCIと1台のJenkinsにまとめました。</dd>
+<dt>使った技術</dt><dd>CircleCI、GitHub、Jenkins、Deployer</dd>
+</dl>
+</article>
+
+<article>
+<h3>買取システムの開発・運用</h3>
+<p class="meta">業務委託・リードエンジニア</p>
+<dl>
+<dt>課題</dt><dd>テストコードやドキュメントがない状態でした。</dd>
+<dt>やったこと</dt><dd>コア部分のテストコードとドキュメントを整え、PlaywrightでE2Eテストを自動化しました。ほかにPHP 7.1から7.4へのバージョンアップやDockerでのローカル開発環境づくりを行いました。管理画面の表示速度の改善やインボイス対応の出力機能、他店価格の収集機能なども担当しました。</dd>
+<dt>使った技術</dt><dd>PHP（Laravel・CodeIgniter）、Python、AWS、Docker、Playwright、MySQL</dd>
+</dl>
+</article>
+
+<article>
+<h3>ECサイトの新規構築</h3>
+<p class="meta">業務委託</p>
+<dl>
+<dt>やったこと</dt><dd>GitHub ActionsでCI/CDパイプラインを作りました。ローンや不正検知など外部システムとの連携機能も開発しました。</dd>
+<dt>使った技術</dt><dd>PHP（Symfony）、AWS、Docker、GitHub Actions、MySQL</dd>
+</dl>
+</article>
+
+<article>
+<h3>Webサイトと業務システムの受託開発</h3>
+<p class="meta">受託開発会社・2016年〜2023年</p>
+<dl>
+<dt>やったこと</dt><dd>企業のWebサイトや業務システム（料金シミュレーション・情報配信の管理画面・CMSなど）を要件定義から運用まで担当しました。外部の基幹システムとつなぐAPIの設計・開発やMySQLのレプリケーション設定も行いました。1年間開発チームのリーダーを務めました。</dd>
+<dt>使った技術</dt><dd>PHP（CakePHP）、Vue.js、MySQL、Docker、Linux</dd>
+</dl>
+</article>
+
+<article>
+<h3>会社のWebサイトの不具合修正・移行</h3>
+<p class="meta">個人・ココナラ</p>
+<p>83件のご依頼をお手伝いしてきました（評価5.0）。<br>
+<a href="https://coconala.com/users/1056147">ココナラのプロフィール</a></p>
+</article>
+</section>
+
+<section>
+<h2>使える技術</h2>
+<ul>
+<li>言語：PHP、Go、Python、JavaScript、TypeScript</li>
+<li>フレームワーク：Laravel、CakePHP、Symfony、CodeIgniter、Vue.js、React</li>
+<li>データベース・検索：MySQL、PostgreSQL、Elasticsearch</li>
+<li>インフラ：AWS、オンプレミス、Linux、Nginx、Apache、Docker、DNS</li>
+<li>CI/CD：CircleCI、GitHub Actions、Jenkins</li>
+<li>監視：New Relic、Datadog、Grafana、Zabbix</li>
+<li>テスト：Playwright、Locust、qube</li>
+<li>CMS：WordPress、MovableType</li>
+</ul>
+</section>
+
+<section>
+<h2>経歴</h2>
+<ul>
+<li>2016年4月〜2023年3月　受託開発会社。Webサイトと業務システムの開発。1年間開発チームのリーダー</li>
+<li>2023年4月〜2024年7月　フリーランス。業務委託で買取システムとECサイトの開発・運用</li>
+<li>2024年8月〜　フリーランス。業務委託で1日1,000万PV超のECサイトのSRE</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

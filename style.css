@@ -1,0 +1,12 @@
+body{margin:0;background:#fafaf8;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.8}
+main{max-width:720px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:1.8rem;margin:0}
+.role{color:#666;margin:4px 0 16px}
+h2{font-size:1.15rem;border-bottom:1px solid #ddd;padding-bottom:6px;margin-top:48px}
+h3{font-size:1.05rem;margin:0}
+article{background:#fff;border:1px solid #e5e5e0;border-radius:8px;padding:20px;margin:16px 0}
+.meta{color:#888;font-size:.85rem;margin:2px 0 12px}
+dt{font-weight:600;font-size:.9rem;color:#555}
+dd{margin:0 0 10px}
+ul{padding-left:1.2em}
+a{color:#2457a6}
